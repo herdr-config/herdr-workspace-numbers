@@ -1,0 +1,48 @@
+id = "herdr-config.workspace-numbers"
+name = "Workspace Numbers"
+version = "0.1.0"
+min_herdr_version = "0.9.5"
+description = "Number workspaces in the sidebar, matching the switch_workspace keys."
+platforms = ["linux", "macos"]
+
+[[startup]]
+command = ["python3", "number.py"]
+
+[[actions]]
+id = "refresh"
+title = "Refresh workspace numbers"
+contexts = ["workspace"]
+command = ["python3", "number.py"]
+
+# Added, discarded, moved, or regrouped.
+[[events]]
+on = "workspace.created"
+command = ["python3", "number.py"]
+
+[[events]]
+on = "workspace.closed"
+command = ["python3", "number.py"]
+
+[[events]]
+on = "workspace.moved"
+command = ["python3", "number.py"]
+
+[[events]]
+on = "workspace.reordered"
+command = ["python3", "number.py"]
+
+[[events]]
+on = "workspace.updated"
+command = ["python3", "number.py"]
+
+[[events]]
+on = "worktree.created"
+command = ["python3", "number.py"]
+
+[[events]]
+on = "worktree.opened"
+command = ["python3", "number.py"]
+
+[[events]]
+on = "worktree.removed"
+command = ["python3", "number.py"]
