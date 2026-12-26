@@ -1,8 +1,8 @@
 id = "herdr-config.workspace-numbers"
 name = "Workspace Numbers"
-version = "0.1.0"
+version = "0.2.0"
 min_herdr_version = "0.9.5"
-description = "Number workspaces in the sidebar, matching the switch_workspace keys."
+description = "Prefix workspace names with their sidebar position, matching the switch_workspace keys."
 platforms = ["linux", "macos"]
 
 [[startup]]
@@ -14,7 +14,13 @@ title = "Refresh workspace numbers"
 contexts = ["workspace"]
 command = ["python3", "number.py"]
 
-# Added, discarded, moved, or regrouped.
+[[actions]]
+id = "clear"
+title = "Remove workspace numbers and disable the plugin"
+contexts = ["workspace"]
+command = ["python3", "number.py", "clear"]
+
+# Added, discarded, moved, regrouped, or renamed.
 [[events]]
 on = "workspace.created"
 command = ["python3", "number.py"]
@@ -45,4 +51,8 @@ command = ["python3", "number.py"]
 
 [[events]]
 on = "worktree.removed"
+command = ["python3", "number.py"]
+
+[[events]]
+on = "workspace.renamed"
 command = ["python3", "number.py"]
