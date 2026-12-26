@@ -1,6 +1,6 @@
 id = "herdr-config.workspace-numbers"
 name = "Workspace Numbers"
-version = "0.2.0"
+version = "0.2.1"
 min_herdr_version = "0.9.5"
 description = "Prefix workspace names with their sidebar position, matching the switch_workspace keys."
 platforms = ["linux", "macos"]
@@ -55,4 +55,9 @@ command = ["python3", "number.py"]
 
 [[events]]
 on = "workspace.renamed"
+command = ["python3", "number.py"]
+
+# A workspace whose last shell exits (Ctrl+D) closes without a workspace.closed event.
+[[events]]
+on = "pane.exited"
 command = ["python3", "number.py"]
